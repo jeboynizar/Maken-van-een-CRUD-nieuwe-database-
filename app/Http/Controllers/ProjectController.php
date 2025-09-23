@@ -5,59 +5,72 @@ namespace App\Http\Controllers;
 use App\Models\Project;
 use App\Models\Projects;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreProjectRequest;
+use App\Http\Requests\UpdateProjectRequest;
 
 class ProjectController extends Controller
 {
+    /**
+     * Lijstweergave van alle projecten
+     */
     public function index()
-    {
-        $projects = Projects::select('project_code', 'name', 'id')->get();
-        return view('projects.index', compact('projects'));
-    }
+{
+    $projects = Projects::all(); // of select('project_code','name')->get()
+    return view('projects.index', compact('projects'));
+}
+public function authorize()
+{
+    return true;
+}
 
+
+
+
+    /**
+     * Formulier om een nieuw project aan te maken
+     */
     public function create()
     {
         return view('projects.create');
     }
 
-    public function store(Request $request)
+    /**
+     * Opslaan van een nieuw project (met custom request validatie)
+     */
+    public function store(StoreProjectRequest $request)
     {
-        $validated = $request->validate([
-            'project_code' => 'required|unique:projects',
-            'name' => 'required',
-            'status' => 'required',
-            'start_date' => 'required|date',
-        ]);
-
-        Projects::create($validated);
-
+        $project = Projects::create($request->validated());
         return redirect()->route('projects.index')->with('success', 'Project toegevoegd!');
     }
 
+    /**
+     * Detailweergave van een project
+     */
     public function show(Projects $project)
     {
         return view('projects.show', compact('project'));
     }
 
+    /**
+     * Formulier om een project te bewerken
+     */
     public function edit(Projects $project)
     {
         return view('projects.edit', compact('project'));
     }
 
-    public function update(Request $request, Projects $project)
+    /**
+     * Update een project (met custom request validatie)
+     */
+    public function update(UpdateProjectRequest $request, Projects $project)
     {
-       $validated = $request->validate([
-    'project_code' => 'required|unique:projects,project_code,' . ($project->id ?? 'NULL'),
-    'name' => 'required',
-    'status' => 'required|in:planned,active,on_hold,completed,cancelled',
-    'start_date' => 'required|date',
-]);
-
-
-        $project->update($validated);
-
-        return redirect()->route('projects.index')->with('success', 'Project bijgewerkt!');
+        $project->update($request->validated());
+        return redirect()->route('projects.show', $project)->with('success', 'Project bijgewerkt!');
     }
 
+    /**
+     * Verwijder een project
+     */
     public function destroy(Projects $project)
     {
         $project->delete();

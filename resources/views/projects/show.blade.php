@@ -6,4 +6,8 @@
 
 <a href="{{ route('projects.index') }}">Terug naar lijst</a>
 <a href="{{ route('projects.edit', $project->id) }}">Project bewerken</a>
-<a href="{{ route('projects.projects') }}">Alle projecten</a>           
+<a href="{{ route('projects.show', $project->id) }}">Bekijk</a>
+<form action="{{ route('projects.destroy', $project->id) }}" method="POST" style="display:inline;">
+    @csrf
+    @method('DELETE')
+    <button type="submit">Verwijderen</button>            

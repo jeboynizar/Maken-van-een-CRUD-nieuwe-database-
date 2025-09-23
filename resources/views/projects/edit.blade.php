@@ -18,3 +18,12 @@
     Startdatum: <input type="date" name="start_date" value="{{ $project->start_date }}"><br>
     <button type="submit">Bijwerken</button>
 </form>
+@if ($errors->any())
+    <div style="color:red;">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif

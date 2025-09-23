@@ -11,19 +11,18 @@
         <th>Naam</th>
         <th>Acties</th>
     </tr>
-    @foreach($projects as $project)
-        <tr>
-            <td>{{ $project->project_code }}</td>
-            <td>{{ $project->name }}</td>
-            <td>
-                <a href="{{ route('projects.show', $project->id) }}">Details</a> |
-                <a href="{{ route('projects.edit', $project->id) }}">Bewerken</a>
-                <form action="{{ route('projects.destroy', $project->id) }}" method="POST" style="display:inline;">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit">Verwijderen</button>
-                </form>
-            </td>
-        </tr>
-    @endforeach
+@foreach ($projects as $project)
+    <p>{{ $project->project_code }} - {{ $project->name }}</p>
+
+    <a href="{{ route('projects.edit', $project) }}">Bewerk</a>
+
+    <form action="{{ route('projects.destroy', $project) }}" method="POST">
+        @csrf
+        @method('DELETE')
+        <button type="submit">Verwijder</button>
+    </form>
+@endforeach
+
+
+
 </table>
